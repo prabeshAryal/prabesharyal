@@ -1,359 +1,433 @@
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.52in, top=0.44in, bottom=0.45in]{geometry}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{fontawesome5}
-\usepackage[T1]{fontenc} % Added for better font encoding and character support
-\usepackage{textcomp} % For escaping C++ correctly
+\usepackage{needspace}
+\usepackage[english]{babel}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-% -------------------- FONT OPTIONS --------------------
-% Sticking to default fonts as requested previously to avoid issues
+% -------------------- COLORS & TYPOGRAPHY --------------------
+\definecolor{ink}{HTML}{18181B}
+\definecolor{muted}{HTML}{52525B}
+\definecolor{rulecolor}{HTML}{3F3F46}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-0.8in} % Adjusted top margin slightly
-\addtolength{\textheight}{1.1in} % Keep text height adjustment
-
+\color{ink}
+\pagestyle{empty}
 \urlstyle{same}
-
 \raggedbottom
 \raggedright
-\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\linespread{1.02}
 
-% --- Global List Settings ---
-\setlist{nosep} % Remove extra spacing in all lists (itemize, enumerate, etc.)
-
-% Section formatting
-\titleformat{\section}{
-  \vspace{4pt}\scshape\raggedright\large % Added slight space before section title
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-% Increased space *after* section title from 5pt to 8pt
-\titlespacing*{\section}{0pt}{8pt}{6pt} % {left}{before}{after} spacing for sections
+% -------------------- SECTION HEADINGS (CLEAN BREATHING ROOM) --------------------
+\titleformat{\section}
+  {\raggedright\normalsize\bfseries\color{ink}}
+  {}
+  {0em}
+  {\MakeUppercase}
+  [\vspace{2pt}{\color{rulecolor}\hrule height 0.6pt}]
+\titlespacing*{\section}{0pt}{9.5pt}{5.5pt}
 
 % -------------------- CUSTOM COMMANDS --------------------
-% Standard resume item bullet point (small font)
-\newcommand{\resumeItem}[1]{
-  \item \small{#1} % Removed negative vspace, rely on list settings
+\newcommand{\resumeItem}[1]{%
+  \item \small #1%
 }
 
-% For main entries like Education degrees, Single Publication header
-% Modified the first column to 'p{0.7\textwidth}' to allow wrapping for long titles
-\newcommand{\resumeEntryHeading}[4]{
-  \item % Entry starts with an item for spacing
-    \begin{tabular*}{0.97\textwidth}[t]{p{0.7\textwidth}@{\extracolsep{\fill}}r} % Changed 'l' to 'p{0.7\textwidth}'
-      \textbf{#1} & \small{#3} \\ % Title/Institution left, Date right (small)
-      \textit{\small#2} & \textit{\small #4} \\ % Subtitle/Role left, Location/GPA right (small+italic)
-    \end{tabular*}
-    % Removed vspace, rely on itemsep from resumeSectionListStart
+\newcommand{\resumeEntryHeading}[4]{%
+  \item
+    \begin{tabular*}{\linewidth}[t]{@{}p{0.73\linewidth}@{\extracolsep{\fill}}r@{}}
+      \textbf{#1} & \small\color{muted} #3 \\
+      \textit{\small #2} & \textit{\small\color{muted} #4} \\
+    \end{tabular*}\vspace{1pt}
 }
 
-% For Job Titles/Project Titles + Dates within a list item
-\newcommand{\resumeTitleDate}[2]{
-    % Does not start with \item itself, used within a list item structure
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r} % Title column remains 'l' as job/project titles are shorter
-      \textbf{#1} & \small{#2} \\ % Title left, Date right (small)
-    \end{tabular*}\vspace{2pt} % Add small space after title/date line before description/bullets
+\newcommand{\resumeTitleDate}[2]{%
+  \begin{tabular*}{\linewidth}[t]{@{}p{0.82\linewidth}@{\extracolsep{\fill}}r@{}}
+    #1 & \small\color{muted} #2 \\
+  \end{tabular*}\vspace{1.5pt}
 }
 
-% Start/End for the main list environment within each section
-\newcommand{\resumeSectionListStart}{\begin{itemize}[leftmargin=0.15in, label={}, topsep=0pt, partopsep=0pt, itemsep=7pt]} % Increased itemsep
+\newcommand{\resumeSectionListStart}{%
+  \begin{itemize}[leftmargin=0in, label={}, topsep=0pt, partopsep=0pt, itemsep=4.2pt, parsep=0pt]%
+}
 \newcommand{\resumeSectionListEnd}{\end{itemize}}
 
-% Start/End for nested bullet points (job duties, project details)
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.25in, label=\textbullet, itemsep=1pt, topsep=1pt, parsep=0pt]\small} % Apply small, adjust itemsep/topsep
-\newcommand{\resumeItemListEnd}{\end{itemize}} % Removed negative vspace
-
-\setlength{\footskip}{4.08003pt}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[leftmargin=0.18in, label=\textbullet, topsep=1.5pt, partopsep=0pt, itemsep=1.2pt, parsep=0pt]\small%
+}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
 
 % -------------------- CONTACT INFO --------------------
 \newcommand{\ContactEmail}{hi@prabe.sh}
 \newcommand{\ContactPhone}{+977-9864414972}
 \newcommand{\ContactTelLink}{+9779864414972}
 
-% -------------------- START OF DOCUMENT --------------------
+% -------------------- DOCUMENT --------------------
 \begin{document}
 
-% -------------------- HEADING--------------------
+% -------------------- HEADER --------------------
 \begin{flushright}
-  \color{gray}\small
-  Last Updated on \today
+  \color{muted}\footnotesize Last updated \today
 \end{flushright}
-\vspace{-10pt} % Pull header up slightly
+\vspace{-12pt}
 
 \begin{center}
-    \textbf{\Huge \scshape Prabesh Aryal} \\ \vspace{8pt}
-    \small
-    \faIcon{github} \href{https://github.com/prabeshAryal}{\underline{prabeshAryal}} \quad % Use \quad for spacing
-    \faIcon{code} \href{https://prabe.sh}{\underline{prabe.sh}} \quad
-    \faIcon{linkedin} \href{https://linkedin.com/in/prabesharyalnp}{\underline{prabesharyalnp}} \quad
-    \faIcon{mobile} \href{tel:\ContactTelLink}{\underline{\ContactPhone}} \quad
-    \faIcon{envelope} \href{mailto:\ContactEmail}{\underline{\ContactEmail}}
+  {\fontsize{23}{27}\selectfont\textbf{Prabesh Aryal}}\\[5pt]
+  \small\color{muted} Computer Engineer \;\textbar\; Backend, Cloud \& AI Systems \;\textbar\; Nepal (UTC+5:45)\\[6pt]
+  \small\color{ink}
+  \faIcon{github}~\href{https://github.com/prabeshAryal}{\underline{prabeshAryal}} \quad
+  \faIcon{globe}~\href{https://prabe.sh}{\underline{prabe.sh}} \quad
+  \faIcon{linkedin}~\href{https://linkedin.com/in/prabesharyalnp}{\underline{prabesharyalnp}} \quad
+  \faIcon{graduation-cap}~\href{https://scholar.google.com/citations?user=GwGdHt0AAAAJ&hl=en}{\underline{Google Scholar}} \quad
+  \faIcon{mobile}~\href{tel:\ContactTelLink}{\underline{\ContactPhone}} \quad
+  \faIcon{envelope}~\href{mailto:\ContactEmail}{\underline{\ContactEmail}}
 \end{center}
+\vspace{2pt}
+
+% -------------------- SUMMARY --------------------
+\section{Summary}
+\small Computer Engineering graduate (B.Sc., GPA 90.85/100, 240 ECTS) and AWS Certified Solutions Architect (Associate). Builds backend APIs, cloud infrastructure, geospatial tools, and automation services with Python (Django, FastAPI, Flask), TypeScript, Node.js, PostgreSQL, Docker, Kubernetes, AWS, and Google Cloud. Published sole author, founder of an incorporated software company in Nepal, and UN-Habitat WUF13 volunteer.
 
 % -------------------- EDUCATION --------------------
 \section{Education}
-  \resumeSectionListStart
-    \resumeEntryHeading % Use the Education/Publication command
-      {Baku Engineering University, \footnotesize{Azerbaijan}} % Institution
-      {Bachelors in Computer Engineering (Graduated)} % Degree
-      {Sept. 2022 -- July 2026} % Date
-      {GPA: 90.85/100} % GPA/Location
-
-    \resumeEntryHeading
-      {Kathmandu Model Secondary School, \footnotesize{Nepal}} % Institution
-      {National Examinations Board} % Degree/Board
-      {December 2021} % Date
-      {GPA: 3.08/4.0} % GPA/Location
-
-    % Coursework and Awards as simple items, styled
-\item \small{
-    \textbf{Relevant Coursework:}
-    Official and Academic Communication in Azerbaijani language,
-    Principles of Entrepreneurship and Introduction to Business,
-    Engineering Economics,
-    English for Business and Academic Communication (Reading/Writing),
-    English for Business and Academic Communication (Listening/Speaking),
-    Introduction to Multiculturalism,
-    History of Azerbaijan,
-    Basics of Computer Engineering,
-    Basics of Programming (C \& C++),
-    Web Systems and Technologies,
-    English for Academic Purposes,
-    Linear Algebra and Analytical Geometry,
-    Circuit Theory,
-    Mathematical Analysis,
-    Physics,
-    Object Oriented Programming (Java),
-    Data Structures and Algorithms,
-    Computer Architecture,
-    Basics of Electronics,
-    Discrete Mathematics,
-    Operating Systems,
-    Database Systems,
-    Digital Systems,
-    Modern Programming Languages (C\# \& .NET),
-    Differential Equations,
-    Internet Technologies,
-    Computer Graphics,
-    Computer Networks,
-    Civil Defense,
-    Machine Learning,
-    Computer Modeling,
-    Computer System Security,
-    Artificial Intelligence,
-    Probability Theory and Mathematical Statistics
-} 
-   \item \small{\textbf{Awards:} Azerbaijan Government Scholarship 2022}
-  \resumeSectionListEnd
-
-% -------------------- CERTIFICATIONS --------------------
-\section{Certifications}
 \resumeSectionListStart
-    \item
-    \resumeTitleDate
-        {\textbf{AWS Certified Solutions Architect -- Associate (SAA-C03)} $|$ \footnotesize\emph{Amazon Web Services}}
-        {Sept. 2026 -- Sept. 2029}
-    \resumeItemListStart
-        \resumeItem{Validated technical expertise in designing secure, resilient, high-performing, and cost-optimized cloud architectures on AWS.}
-        \resumeItem{Validation Number: \texttt{b1aa68678d2242fbbeabcb3582c23a98} $|$ \href{https://cp.certmetrics.com/amazon/en/public/verify/credential/b1aa68678d2242fbbeabcb3582c23a98}{\underline{Verify Credential}}}
-    \resumeItemListEnd
+  \resumeEntryHeading
+    {Baku Engineering University, Baku, Azerbaijan}
+    {B.Sc. in Computer Engineering (English medium, conferred Jul 14, 2026, Order No. 0534)}
+    {Sep 2022--Jul 2026}
+    {GPA: 90.85/100 (240 ECTS)}
+  \resumeItemListStart
+    \resumeItem{Awarded the Azerbaijan Government Scholarship (2022 NAAM cohort, 40 students globally). Letter of Confirmation No. 1058 issued Jul 17, 2026.}
+    \resumeItem{\textbf{Systems \& Security:} Internet Technologies, Operating Systems, Computer Architecture, Digital Systems, Security of Computer Systems, Computer Networks, Circuit Theory, Basics of Electronics, Physics.}
+    \resumeItem{\textbf{AI, Data \& Math:} Machine Learning, Data Structures \& Algorithms, Artificial Intelligence, Computer Modeling, Database Systems, Probability \& Mathematical Statistics, Linear Algebra, Mathematical Analysis, Discrete Mathematics, Differential Equations.}
+    \resumeItem{\textbf{Other Coursework:} C/C++, Java (OOP), C\#/.NET, Web Systems \& Technologies, Computer Graphics, Engineering Economics, Principles of Entrepreneurship, Graduation Internship (30 ECTS).}
+  \resumeItemListEnd
 
-    \item
-    \resumeTitleDate
-        {\textbf{Google Cybersecurity Certificate} $|$ \footnotesize\emph{Google}}
-        {July 2025}
-    \resumeItemListStart
-        \resumeItem{Demonstrated hands-on competence in network security, SIEM tools, intrusion detection, Linux, SQL, and Python automation.}
-        \resumeItem{Credly Verification: \href{https://www.credly.com/badges/197d6a41-c0ef-47f8-b878-e7d9570a6924/public_url}{\underline{credly.com/badges/197d6a41-c0ef-47f8-b878-e7d9570a6924}}}
-    \resumeItemListEnd
-
-    \item
-    \resumeTitleDate
-        {\textbf{2nd Runner Up -- LumbiniX 2026 National 48-Hour Hackathon} $|$ \footnotesize\emph{Lumbini City College}}
-        {Aug. 2026}
-    \resumeItemListStart
-        \resumeItem{Built and demonstrated an end-to-end full-stack AI platform under 48-hour hackathon constraints (Team AutisticX, Certificate ID: \texttt{LXG63R9T2K}, \href{https://www.lumbinix.com/certificate}{\underline{Verify}}).}
-    \resumeItemListEnd
-
-    \item
-    \resumeTitleDate
-        {\textbf{Google Cloud Skill Badges \& Arcade (Diamond League)} $|$ \footnotesize\emph{Google Cloud Skills Boost}}
-        {2024 -- Present}
-    \resumeItemListStart
-        \resumeItem{Completed 100+ Skill Badges across Cloud Architecture, Generative AI, DevOps, Security, and BigQuery (121,850+ points; \href{https://www.skills.google/public_profiles/e53f26cb-9ca3-4cc4-9ea9-15bbbf9208ab}{\underline{Public Profile}}).}
-    \resumeItemListEnd
-
-    \item
-    \resumeTitleDate
-        {\textbf{Anthropic Certificates: Claude 101 \& AI Fluency} $|$ \footnotesize\emph{Anthropic Courses}}
-        {June 2026}
-    \resumeItemListStart
-        \resumeItem{Mastered prompt engineering, constitutional AI, and agentic workflows (AI Fluency Score: 10/10; \href{https://verify.skilljar.com/c/hypyegx93qt3}{\underline{hypyegx93qt3}}, \href{https://verify.skilljar.com/c/9woxfu7i4omo}{\underline{9woxfu7i4omo}}).}
-    \resumeItemListEnd
-
-    \item
-    \resumeTitleDate
-        {\textbf{IELTS Academic (Overall Band: 7.5)} $|$ \footnotesize\emph{British Council / IDP}}
-        {Dec. 2025}
-    \resumeItemListStart
-        \resumeItem{Listening: 8.5, Reading: 7.5, Writing: 7.0, Speaking: 7.0 (Centre AZ001, Candidate No: 502079, TRF: \texttt{25AZ502079ARYP001A}).}
-    \resumeItemListEnd
-
-    \item
-    \resumeTitleDate
-        {\textbf{EY Strategy and Corporate Finance School} $|$ \footnotesize\emph{Ernst \& Young}}
-        {Dec. 2025}
-    \resumeItemListStart
-        \resumeItem{Completed corporate strategy, financial modeling, and business valuation training.}
-    \resumeItemListEnd
-
-    \item
-    \resumeTitleDate
-        {\textbf{freeCodeCamp Information Security \& Full Stack Certifications} $|$ \footnotesize\emph{freeCodeCamp}}
-        {2023}
-    \resumeItemListStart
-        \resumeItem{Information Security Certification (HelmetJS, TCP/IP, Nmap) \& Legacy Full Stack Developer Certification.}
-    \resumeItemListEnd
-\resumeSectionListEnd
-
-% -------------------- PUBLICATIONS --------------------
-\section{Publications}
-\resumeSectionListStart
-  \resumeEntryHeading % Use the modified command that allows wrapping
-    {Algorithmic Bargaining: Usability, Challenges, and Market Implications in Dynamic Pricing Systems} % Title (like institution)
-    {\textit{Journal of Baku Engineering University (BEU)}, ISSN 2521-635X \newline % Details (like degree) - added newline
-     DOI: \href{https://mcs.beu.edu.az/server/api/articles/download/algorithmic-bargaining-a-dynamic-pricing-model-for-products-and-services-across-online-platforms_HtePN_26_05_2025.pdf}{10.30546/09090.2025.01.1090}}
-    {May 2025} % Date
-    {} % Empty 4th argument (like GPA/Location)
-    \resumeItemListStart % Start a bulleted list for the description
-      \resumeItem{Conducted research on dynamic pricing systems and interactive bidding algorithms, analyzing usability, market implications, and societal impacts. Focused on e-commerce applications and algorithmic negotiation. Explored ethical considerations, fairness, and transparency in pricing models, examining consequences for competition and consumer welfare.} % Shortened slightly for brevity
-    \resumeItemListEnd % End the description list
+  \needspace{3\baselineskip}
+  \resumeEntryHeading
+    {Kathmandu Model Secondary School, Kathmandu, Nepal}
+    {National Examinations Board (+2 Science, PCM)}
+    {Jun 2019--Dec 2021}
+    {GPA: 3.08/4.0}
+  \resumeItemListStart
+    \resumeItem{Class Representative for high school cohorts. Completed SEE earlier at Horizon G.B.S. School, Rupandehi (Apr 2019, GPA 3.70/4.0).}
+  \resumeItemListEnd
 \resumeSectionListEnd
 
 % -------------------- EXPERIENCE --------------------
 \section{Experience}
 \resumeSectionListStart
 
-    \item
-    \resumeTitleDate
-        {\textbf{Founder \& Executive Director} $|$ \footnotesize\emph{Prabesh Technologies Pvt. Ltd. (Kathmandu, Nepal)}}
-        {July 2026 -- Present}
-    \resumeItemListStart
-        \resumeItem{Founded an incorporated technology venture focused on enterprise software solutions, cloud infrastructure, AI systems, and digital platforms.}
-        \resumeItem{Directing system architecture, engineering operations, and technical strategy across projects.}
-    \resumeItemListEnd
+  \item
+  \needspace{4\baselineskip}
+  \resumeTitleDate
+    {\textbf{Founder \& Executive Director} $|$ \footnotesize\emph{Prabesh Technologies Pvt. Ltd. (Butwal, Nepal, \href{https://prabesh.tech}{\underline{prabesh.tech}})}}
+    {Jul 2026--Present}
+  \resumeItemListStart
+    \resumeItem{Registered a software and cloud company in Nepal (Reg. No. \texttt{398047/83/84}, Companies Act 2006) building client web applications, automation tools, and cloud deployments.}
+    \resumeItem{Set up containerized Docker services on Linux servers with role-based access control, TLS, encrypted storage, automated backups, and CI/CD release pipelines.}
+  \resumeItemListEnd
 
-    \item
-    \resumeTitleDate
-        {\textbf{University Internship} $|$ \footnotesize\emph{SINAM (Baku, Azerbaijan)}}
-        {Feb. 2026 -- June 2026}
-    \resumeItemListStart
-        \resumeItem{Underwent full-stack development training focusing on low-level JavaScript and system optimization.}
-        \resumeItem{Rebuilt JavaScript fundamentals with a robust systems perspective, completing part of the final-year academic program.}
-    \resumeItemListEnd
+  \item
+  \needspace{4\baselineskip}
+  \resumeTitleDate
+    {\textbf{University Software Engineering Intern} $|$ \footnotesize\emph{SINAM Ltd. (Baku, Azerbaijan)}}
+    {Feb 2026--Jun 2026}
+  \resumeItemListStart
+    \resumeItem{Completed a 30-ECTS final-year internship with instructor-led full-stack engineering training.}
+    \resumeItem{Studied JavaScript runtime internals, memory profiling, asynchronous concurrency, and system performance optimization.}
+  \resumeItemListEnd
 
-   \item
-    \resumeTitleDate
-        {\textbf{Technical Lead \& Systems Architect} $|$ \footnotesize\emph{EtudyGo LLC}}
-        {Aug. 2025 -- Jan. 2026}
-    \resumeItemListStart
-        \resumeItem{Architected and deployed a cloud-native student mobility platform using Google Cloud Run, Docker, and Kubernetes, optimized for scale.}
-        \resumeItem{Led frontend development and translated business requirements into technical solutions while supporting Java Spring Boot backend services.}
-        \resumeItem{Implemented CI/CD pipelines and managed Cloud SQL, Cloud Storage, and IAM for reliability and scale.}
-        \resumeItem{Built a Telegram bot for system monitoring, uptime checks, and error reporting to enhance operational insight.}
-    \resumeItemListEnd
+  \item
+  \needspace{4\baselineskip}
+  \resumeTitleDate
+    {\textbf{Technical Lead \& Systems Architect} $|$ \footnotesize\emph{EtudyGo LLC (\href{https://etudygo.com}{\underline{etudygo.com}}, Remote, Sharjah, UAE)}}
+    {Aug 2025--Jan 2026}
+  \resumeItemListStart
+    \resumeItem{Architected and deployed a student mobility platform on Google Cloud Run with Docker and Kubernetes, tying together website payments, student chat, and admin workflows.}
+    \resumeItem{Built CI/CD pipelines and managed Cloud SQL (PostgreSQL), Cloud Storage, and IAM permissions while leading frontend work and supporting Java Spring Boot services.}
+    \resumeItem{Wrote a Telegram bot that checked service uptime and sent runtime error alerts to the team.}
+  \resumeItemListEnd
 
-    \item
-        \resumeTitleDate
-            {\textbf{Full Stack Developer} $|$ \footnotesize\emph{Hyperce.io (Remote, Kathmandu, Nepal)}}
-            {Sep. 2025 -- Nov. 2025}
-        \resumeItemListStart
-            \resumeItem{Built shipping and checkout integrations using Vendure and Nest.js across client stores, optimizing eCommerce logistics.}
-            \resumeItem{Evaluated providers (Nepal Can Move, GoShippo, Freightcom) and improved reliability via address normalization and geocoding.}
-            \resumeItem{Manage AWS infrastructure, including logging into EC2 instances and handling deployments, monitoring, and troubleshooting.}
-            \resumeItem{Collaborate with international teams to deliver scalable, vendure-powered e-commerce platforms and ensure robust backend operations.}
-        \resumeItemListEnd
+  \item
+  \needspace{5\baselineskip}
+  \resumeTitleDate
+    {\textbf{Full Stack Developer} $|$ \footnotesize\emph{Hyperce Technologies Pvt. Ltd. (Remote, Kathmandu, Nepal)}}
+    {Sep 2025--Nov 2025}
+  \resumeItemListStart
+    \resumeItem{Built shipping, checkout, and courier API integrations with Vendure, NestJS, TypeScript, Angular, and PostgreSQL across client stores (full time, 100\% allocation).}
+    \resumeItem{Converted raw Election Commission of Nepal registry records into ward-level GeoJSON/JSON, calculated geographic centroids, and routed orders to the nearest courier branch (Nepal Can Move, GoShippo, Freightcom) when postal codes were missing.}
+    \resumeItem{Managed AWS EC2 deployments, service monitoring, and production debugging with a distributed team.}
+  \resumeItemListEnd
 
-    \item
-        \resumeTitleDate
-            {\textbf{Software, DevOps \& Full-Stack Engineer} $|$ \footnotesize\emph{Developer, Founder, and Designer}}
-            {Oct. 2019 -- Present}
-        \resumeItemListStart
-            \resumeItem{Engaged in diverse Python projects and web development, including advanced web applications, cloud computing, server management, and automation for several clients.}
-            \resumeItem{Specialized in scraping, scripting, bot and chatbot creation, and full-stack development.}
-            \resumeItem{Proficient in AI/ML, cybersecurity, and system administration, demonstrating expertise across various Python applications and solutions.}
-            \resumeItem{Handled the complete lifecycle of website development, including designing, developing, and deploying across 20+ domains, including platforms like \textbf{innovative-eco-krishi.com.np}, \textbf{prepielts.pro}, \textbf{gotrafinder.com}, and \textbf{salambaku.info}.}
-            \resumeItem{Gained extensive experience in full-stack development and cloud deployment with \textbf{React, Next.js, Node.js, Python/Django/FastAPI}, plus \textbf{CI/CD, Docker, Kubernetes, Terraform} to streamline releases.}
-            \resumeItem{Focused on automation, scalability, and security while delivering production-ready solutions with modern UI/UX interfaces.}
-        \resumeItemListEnd
+  \item
+  \needspace{4\baselineskip}
+  \resumeTitleDate
+    {\textbf{Software, DevOps \& Full-Stack Engineer} $|$ \footnotesize\emph{Independent Builder \& Freelance}}
+    {Oct 2019--Present}
+  \resumeItemListStart
+    \resumeItem{Shipped web apps, scraping pipelines, Playwright/Selenium bots, and cloud deployments across 20+ domains, including \textbf{gotrafinder.com}, \textbf{innovative-eco-krishi.com.np}, \textbf{prabe.sh}, \textbf{prepielts.pro}, and \textbf{salambaku.info}.}
+    \resumeItem{Worked with Python (Django, FastAPI, Flask), TypeScript, React, Next.js, Node.js, Docker, Kubernetes, Terraform, Cloudflare Workers, and Linux server administration.}
+  \resumeItemListEnd
 
-    \item
-        \resumeTitleDate
-            {\textbf{WUF13 Volunteer} $|$ \footnotesize\emph{UN-Habitat, Baku, Azerbaijan}}
-            {May 2026}
-        \resumeItemListStart
-            \resumeItem{Served as a Room Support Team Member for the 13th World Urban Forum (UN-Habitat) in Baku from 17 to 22 May 2026.}
-            \resumeItem{Supported session readiness, guest assistance, and on-site coordination across 40 scheduled volunteer hours, promptly escalating technical or logistical issues.}
-        \resumeItemListEnd
+  \item
+  \needspace{4\baselineskip}
+  \resumeTitleDate
+    {\textbf{Room Support Team Volunteer (WUF13)} $|$ \footnotesize\emph{UN-Habitat, 13th World Urban Forum (Baku, Azerbaijan)}}
+    {May 2026}
+  \resumeItemListStart
+    \resumeItem{Completed 40 scheduled volunteer hours (May 15--22, 2026; Multipurpose Room 15, BOS Zone A) assisting international delegates, managing session flow, and escalating technical issues after RST training (Apr 13, 2026).}
+    \resumeItem{Received a joint Certificate of Appreciation from UN-Habitat and the State Committee on Urban Planning and Architecture of the Republic of Azerbaijan.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Content Creator \& Media Producer} $|$ \footnotesize\emph{Hacker Hero}}
+    {Aug 2016--Jul 2022}
+  \resumeItemListStart
+    \resumeItem{Produced videos, narration, thumbnails, and channel assets using Adobe Creative Suite for YouTube publishing.}
+  \resumeItemListEnd
 
 \resumeSectionListEnd
 
-% -------------------- SKILLS --------------------
-\section{Skills}
-\vspace{2pt}
- \begin{itemize}[leftmargin=0.15in, label={}, itemsep=3pt, topsep=3pt]
-    \item \small \textbf{Languages:} Python, C, C\texttt{++}, Java, JavaScript, C\#, PHP, HTML, CSS, SQL, jQuery, GraphQL, \LaTeX
-    \item \small \textbf{Frameworks:} React, Redux, TypeScript, Node.js, Express.js, Material-UI, Django, Flask, D3.js
-    \item \small \textbf{Cloud \& DevOps:} Google Cloud, AWS, Docker, Digital Ocean, Alibaba Cloud, Heroku, Vercel, Kubernetes
-    \item \small \textbf{Design \& Animation:} Adobe XD, Figma, Photoshop, Inkscape, Canva, GIMP, Maya Animation, Blender
-    \item \small \textbf{Video Editing \& Effects:} Adobe After Effects, Adobe Premiere Pro
-    \item \small \textbf{Tools:} Git/GitHub, Unix Shell, Webpack, VS Code, IntelliJ CLion/PyCharm/IDEA, Visual Studio, Powershell, Bash
-    \item \small \textbf{AI/ML:} PyTorch, TensorFlow, scikit-learn, YOLO, Hugging Face, Seaborn, Keras, FastAPI, ML Model Deployment, Data Preprocessing, Feature Engineering, NLP, Neural Networks, Computer Vision, STT, TTS, RAG; Proficient with AI models (GPT, Claude, Gemini) \& agents (Copilot, Cursor)
-    \item \small \textbf{Databases:} MySQL, SQLite, PostgreSQL, Microsoft SQL Server, Oracle Database, MongoDB, Redis, Firebase, DynamoDB, Cloud Storage Buckets, BigQuery
-    \item \small \textbf{Libraries:} pandas, NumPy, Matplotlib, Selenium, OpenCV, EasyOCR
- \end{itemize}
+% -------------------- PUBLICATIONS --------------------
+\section{Publications}
+\resumeSectionListStart
+  \item
+  \needspace{4\baselineskip}
+  \resumeTitleDate
+    {\textbf{Algorithmic Bargaining: A Dynamic Pricing Model for Products and Services Across Online Platforms}}
+    {May 2025}
+  \textit{\small Sole Author \;\textbar\; Journal of Baku Engineering University: Mathematics and Computer Science, Vol. 8, No. 2, pp. 73--88 (ISSN 2521-635X)}
+  \resumeItemListStart
+    \resumeItem{Proposed a dynamic pricing and automated negotiation model for online platforms and analyzed its equilibrium behavior, transparency, usability, and effects on consumers.}
+    \resumeItem{DOI: \href{https://doi.org/10.30546/09090.2025.01.1090}{\underline{10.30546/09090.2025.01.1090}} \;\textbar\; \href{https://mcs.beu.edu.az/server/api/articles/download/algorithmic-bargaining-a-dynamic-pricing-model-for-products-and-services-across-online-platforms_HtePN_26_05_2025.pdf}{\underline{Article PDF}} \;\textbar\; \href{https://scholar.google.com/citations?user=GwGdHt0AAAAJ&hl=en}{\underline{Google Scholar}}}
+  \resumeItemListEnd
+\resumeSectionListEnd
+
+% -------------------- SELECTED PROJECTS --------------------
+\section{Selected Projects}
+\resumeSectionListStart
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Open Nepal Geocoding (MuniPin)} \;\href{https://github.com/prabeshAryal/open-nepal-geocoding}{\faGithub} \;\href{https://kata.prabe.sh}{\faGlobe} $|$ \footnotesize\emph{Python, FastAPI, SQLite, Shapely}}
+    {2026}
+  \resumeItemListStart
+    \resumeItem{Built an offline geocoding engine covering 777 local bodies in Nepal ($\sim$3.3\,m $\times$ 3.7\,m cells) with encoders/decoders for MuniPin, KataPin, DIGIPIN, and Plus Codes plus point-in-polygon lookup endpoints.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{PMDRF Disaster Relief Portal} \;\href{https://github.com/prabeshAryal/pmdrf}{\faGithub} \;\href{https://pmdrf.prabe.sh}{\faGlobe} $|$ \footnotesize\emph{HTML/CSS, JavaScript, Cloudflare Workers}}
+    {2026}
+  \resumeItemListStart
+    \resumeItem{Built a static routing portal on Cloudflare Workers consolidating official NPR/USD bank accounts, 3DS gateways, and QR payment networks for Nepal's Prime Minister Disaster Relief Fund.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Interactive Nepal Administrative \& Electoral Map} $|$ \footnotesize\emph{TypeScript, React, GeoJSON, Leaflet, Cloudflare Workers}}
+    {Mar 2025}
+  \resumeItemListStart
+    \resumeItem{Built a zoomable web map of Nepal's 7 provinces, 77 districts, 753 local levels, and federal/provincial constituencies, served through Cloudflare Workers endpoints that slice GeoJSON dynamically.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Music Library} \;\href{https://github.com/prabeshAryal/music-library}{\faGithub} $|$ \footnotesize\emph{ASP.NET Core, SQL Server, MVC, JWT, BCrypt}}
+    {Jun 2025}
+  \resumeItemListStart
+    \resumeItem{Built a solo streaming app with 50+ REST endpoints across 11+ API controllers, 12+ models, 30+ Razor views, JWT and cookie auth, role-based access, parameterized SQL, playlists, and an admin dashboard.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{DalbhatPowerBot} \;\href{https://github.com/prabeshAryal/dalbhatpower_tg_bot}{\faGithub} $|$ \footnotesize\emph{Python, AIOHTTP, Playwright, Telegram API}}
+    {Aug 2022--Present}
+  \resumeItemListStart
+    \resumeItem{Runs as a persistent Linux \texttt{systemd} Telegram bot handling concurrent media downloads (up to 2\,GB) across Instagram, X, Facebook, Reddit, TikTok, YouTube, and SoundCloud, plus Nepali date conversion and NEPSE feeds.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{AI Vehicle \& License Plate Detection} \;\href{https://github.com/prabeshAryal/DetectLicensePlatefromVideo}{\faGithub} $|$ \footnotesize\emph{Python, YOLOv8, OpenCV, EasyOCR}}
+    {Nov 2024}
+  \resumeItemListStart
+    \resumeItem{Built an async video pipeline that detects vehicles, reads license plates with OCR, fills missing frames by interpolation, and exports timestamped CSV records.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Health Tracker Backend API} \;\href{https://github.com/prabeshAryal/tracker-backend}{\faGithub} $|$ \footnotesize\emph{Python, Flask, SQLite, TensorFlow}}
+    {Mar 2024--Nov 2024}
+  \resumeItemListStart
+    \resumeItem{Built a REST API with authentication, cycle logging, symptom tracking, TensorFlow predictions, and automated insights paired with an Android client.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{USA Visa Slot Notifier} \;\href{https://github.com/prabeshAryal/USAVisaSlotNotifier}{\faGithub} $|$ \footnotesize\emph{Python, Selenium, Pytesseract, Telegram API}}
+    {May 2020--Jul 2022}
+  \resumeItemListStart
+    \resumeItem{Automated portal monitoring with screenshot diffing, OCR, scheduled polling, session recovery, logging, and Telegram/audio alerts.}
+  \resumeItemListEnd
+
+\resumeSectionListEnd
+
+% -------------------- CERTIFICATIONS & HONORS --------------------
+\section{Certifications \& Honors}
+\resumeSectionListStart
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{AWS Certified Solutions Architect (Associate, SAA-C03)} $|$ \footnotesize\emph{Amazon Web Services}}
+    {Sep 2026--Sep 2029}
+  \resumeItemListStart
+    \resumeItem{Covers secure, fault-tolerant, and cost-conscious cloud architecture on AWS. Candidate ID: \texttt{AWS06142562} $|$ Validation: \texttt{b1aa68678d2242fbbeabcb3582c23a98} $|$ \href{https://cp.certmetrics.com/amazon/en/public/verify/credential/b1aa68678d2242fbbeabcb3582c23a98}{\underline{Verify}}}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Certificate of Appreciation, 13th World Urban Forum (WUF13)} $|$ \footnotesize\emph{UN-Habitat \& Azerbaijan State Committee}}
+    {May 2026}
+  \resumeItemListStart
+    \resumeItem{Signed by UN Under-Secretary-General Anacl\'audia Marinheiro Centeno Rossbach (Executive Director, UN-Habitat) and Chairman Anar Guliyev (WUF13 National Coordinator) for 40 hours of Room Support Team volunteering in Baku (May 17--22, 2026).}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{2nd Runner-Up, LumbiniX 2026 National 48-Hour Hackathon} $|$ \footnotesize\emph{Lumbini City College (Team AutisticX)}}
+    {Aug 2026}
+  \resumeItemListStart
+    \resumeItem{Built and pitched an AI and full-stack prototype in 48 hours to university judges. Achievement ID: \texttt{LXG63R9T2K} $|$ Participation ID: \texttt{AUTIPRAB01} $|$ \href{https://www.lumbinix.com/certificate}{\underline{Verify}}}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Anthropic Certificates: Claude 101 \& AI Fluency} $|$ \footnotesize\emph{Anthropic Courses}}
+    {Jun 2026}
+  \resumeItemListStart
+    \resumeItem{Prompt engineering, constitutional AI, and agentic workflows (\href{https://verify.skilljar.com/c/hypyegx93qt3}{\underline{hypyegx93qt3}} $|$ \href{https://verify.skilljar.com/c/9woxfu7i4omo}{\underline{9woxfu7i4omo}}).}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Google Cybersecurity Certificate} $|$ \footnotesize\emph{Google Career Certificates}}
+    {Jul 2025}
+  \resumeItemListStart
+    \resumeItem{Covers network security, SIEM tools, intrusion detection, Linux, SQL, and Python automation (\href{https://www.credly.com/badges/197d6a41-c0ef-47f8-b878-e7d9570a6924/public_url}{\underline{Credly Verification}}).}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Google Cloud Skill Badges \& Arcade (Diamond League)} $|$ \footnotesize\emph{Google Cloud Skills Boost}}
+    {Feb 2024--Present}
+  \resumeItemListStart
+    \resumeItem{Completed 100+ skill badges across cloud architecture, generative AI, DevOps, security, and BigQuery (121,853+ points; \href{https://www.skills.google/public_profiles/e53f26cb-9ca3-4cc4-9ea9-15bbbf9208ab}{\underline{Public Profile}}).}
+  \resumeItemListEnd
+
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{IELTS Academic (Overall 7.5)} $|$ \footnotesize\emph{British Council / IDP}}
+    {Dec 2025}
+  \resumeItemListStart
+    \resumeItem{Listening 8.5, Reading 7.5, Writing 7.0, Speaking 7.0 (Centre AZ001, Candidate No: \texttt{502079}, TRF: \texttt{25AZ502079ARYP001A}).}
+  \resumeItemListEnd
+
+  \item
+  \needspace{2\baselineskip}
+  \resumeTitleDate
+    {\textbf{EY Strategy and Corporate Finance School} $|$ \footnotesize\emph{Ernst \& Young}}
+    {Dec 2025}
+  \resumeItemListStart
+    \resumeItem{Completed coursework in corporate strategy, financial modeling, and business valuation.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{2\baselineskip}
+  \resumeTitleDate
+    {\textbf{freeCodeCamp Information Security \& Legacy Full Stack Certifications} $|$ \footnotesize\emph{freeCodeCamp}}
+    {2023}
+  \resumeItemListStart
+    \resumeItem{Information Security (HelmetJS, TCP/IP, Nmap) and Legacy Full Stack (Responsive Web Design, JS Algorithms, Front End Libraries).}
+  \resumeItemListEnd
+
+\resumeSectionListEnd
+
+% -------------------- TECHNICAL SKILLS --------------------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0in, label={}, itemsep=3pt, topsep=0pt, parsep=0pt]
+  \item \small \textbf{Languages:} Python, TypeScript, JavaScript, SQL, Java, C, C++, C\#, PHP, Bash, GraphQL, HTML/CSS, \LaTeX
+  \item \small \textbf{Backend \& Frontend:} Django, FastAPI, Flask, Node.js, NestJS, Express.js, Spring Boot, ASP.NET Core, Vendure, React, Next.js, Angular, Redux, Material-UI, Tailwind CSS, D3.js, Leaflet/GeoJSON, Socket.io
+  \item \small \textbf{Cloud, DevOps \& Infra:} AWS (EC2, S3, RDS, IAM, VPC), Google Cloud (Cloud Run, Cloud SQL, Cloud Storage, BigQuery, IAM), Cloudflare Workers, Docker, Kubernetes, Terraform, CI/CD, Linux/\texttt{systemd}, DigitalOcean, Vercel
+  \item \small \textbf{Databases:} PostgreSQL, MySQL, SQLite, Microsoft SQL Server, Oracle Database, MongoDB, Redis, Firebase, DynamoDB, BigQuery
+  \item \small \textbf{AI/ML \& Data:} PyTorch, TensorFlow, scikit-learn, Keras, Hugging Face, YOLOv8, OpenCV, EasyOCR, Pytesseract, pandas, NumPy, Matplotlib, Seaborn, Shapely, RAG, LLM APIs (Claude, GPT, Gemini)
+  \item \small \textbf{Automation \& Security:} Playwright, Selenium, AIOHTTP, BeautifulSoup, Telegram Bot API, OWASP Top 10, HelmetJS, TCP/IP, DNS, TLS/SSL, SSH, Nmap, SIEM, JWT/RBAC
+  \item \small \textbf{Tools \& Media:} Git/GitHub, Unix Shell, PowerShell, VS Code, IntelliJ (IDEA, PyCharm, CLion), Visual Studio, Figma, Adobe XD, Photoshop, Premiere Pro, After Effects, Blender
+\end{itemize}
 
 % -------------------- LEADERSHIP & ACTIVITIES --------------------
+\needspace{5\baselineskip}
 \section{Leadership \& Activities}
 \resumeSectionListStart
-    \item
-        \resumeTitleDate
-            {\textbf{International Students' Club of Baku Engineering Uni.} $|$ \footnotesize\emph{Board Member}}
-            {2022 -- 2026}
-         \small{Supported club operations, event organization, strategic communications, and international student guidance, fostering a dynamic and supportive community.}
+  \item
+  \needspace{3\baselineskip}
+  \resumeTitleDate
+    {\textbf{Board Member \& Social Media Manager} $|$ \footnotesize\emph{International Students' Club, Baku Engineering University}}
+    {Feb 2023--Dec 2025}
+  \resumeItemListStart
+    \resumeItem{Organized events, communications, and orientation for students from 40+ countries. Built \textit{SalamBaku}, a local onboarding portal for international newcomers.}
+  \resumeItemListEnd
 
-    \item
-        \resumeTitleDate
-            {\textbf{Class Representative/Captain} $|$ \footnotesize\emph{Horizon G.B.S. School, Kathmandu Model Secondary School}}
-            {2013 -- 2021}
-         \small{Served as the Class Representative, recognized as one of the best CRs for effective leadership, communication, and coordination between students and teachers. Managed class activities, resolved conflicts, and ensured smooth communication between the class and school administration.}
+  \item
+  \needspace{2\baselineskip}
+  \resumeTitleDate
+    {\textbf{Marketing Team Member} $|$ \footnotesize\emph{Mathematics Initiatives in Nepal}}
+    {2019--Present}
+  \resumeItemListStart
+    \resumeItem{Supports outreach and content for nationwide mathematics programs.}
+  \resumeItemListEnd
+
+  \item
+  \needspace{2\baselineskip}
+  \resumeTitleDate
+    {\textbf{Class Representative / Captain \& Head of ICT Club} $|$ \footnotesize\emph{Horizon G.B.S. School \& KMSS (Nepal)}}
+    {2016--2021}
+  \resumeItemListStart
+    \resumeItem{Coordinated students and faculty as Class Captain (Classes 7--10) and High School Class Representative. Led the school ICT Club and joined Nepal Scouts.}
+  \resumeItemListEnd
 \resumeSectionListEnd
 
-% -------------------- INTERESTS AND AWARDS --------------------
-\section{Interests}
-\vspace{2pt}
-\begin{itemize}[leftmargin=0.15in, label={}, itemsep=3pt, topsep=3pt]
-  \item \small \textbf{Technical Interests:} Physics, Quantum Science, Cryptography, Evolution, Mathematics, Geopolitics, History
-  \item \small \textbf{Languages:} Nepali (Native), English (Proficient), Hindi (Proficient), Azerbaijani (Beginner)
-  \item \small \textbf{Soft Skills:} Leadership, Communication, Problem-Solving, Teamwork, Critical Thinking, Adaptability
+% -------------------- LANGUAGES & INTERESTS --------------------
+\section{Languages \& Interests}
+\begin{itemize}[leftmargin=0in, label={}, itemsep=3pt, topsep=0pt, parsep=0pt]
+  \item \small \textbf{Spoken Languages:} Nepali (Native), English (Proficient, IELTS 7.5), Hindi (Proficient), Azerbaijani (Basic)
+  \item \small \textbf{Interests:} Distributed systems, cryptography, applied AI, geospatial infrastructure, physics, mathematics, civic tech, history
 \end{itemize}
 
 \end{document}
